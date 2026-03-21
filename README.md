@@ -9,8 +9,12 @@ let origin = case env {
   Prod -> origin.https("api.example.com")
   Dev | Test -> origin.Origin(http.Http,"localhost", Some(1234))
 }
-let request = origin.to_request(origin)
-  |> request.set_path("/operation")
+
+let operation =
+  operation.get("/posts")
+  |> operation.set_query([#("user",user_id)])
+
+let request = operation.to_request(operation, origin)
 ```
 
 ## Development
