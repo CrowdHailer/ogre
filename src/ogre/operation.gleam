@@ -16,15 +16,19 @@ pub type Operation(t) {
   )
 }
 
-fn default(method, path) {
+/// An operation with commonly used default values.
+/// This operation can be used as an initial value and then update to create the desired operation.
+fn default(method: http.Method, path: String) -> Operation(BitArray) {
   Operation(method:, path:, query: None, headers: [], body: <<>>)
 }
 
-pub fn get(path) {
+/// Construct an operation to GET from the given path.
+pub fn get(path: String) -> Operation(BitArray) {
   default(http.Get, path)
 }
 
-pub fn post(path) {
+/// Construct an operation to POST to the given path.
+pub fn post(path: String) -> Operation(BitArray) {
   default(http.Post, path)
 }
 
@@ -63,11 +67,18 @@ pub fn set_header(
 }
 
 /// Set the body of the request, overwriting any existing body.
-pub fn set_body(req: Operation(old_body), body: new_body) -> Operation(new_body) {
+pub fn set_body(
+  req: Operation(old_body),
+  body: new_body,
+) -> Operation(new_body) {
   Operation(..req, body:)
 }
 
-pub fn to_request(operation: Operation(t), origin: Origin) -> request.Request(t) {
+/// Convert an operation to a request targeting the provided origin.
+pub fn to_request(
+  operation: Operation(t),
+  origin: Origin,
+) -> request.Request(t) {
   Request(
     method: operation.method,
     scheme: origin.scheme,
@@ -78,4 +89,10 @@ pub fn to_request(operation: Operation(t), origin: Origin) -> request.Request(t)
     headers: operation.headers,
     body: operation.body,
   )
+}
+
+/// Push a path prefix onto an operation
+pub fn prefix_path(operation: Operation(t), prefix: String) -> Operation(t) {
+  let path = prefix <> operation.path
+  Operation(..operation, path:)
 }
