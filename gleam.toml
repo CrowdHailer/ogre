@@ -1,6 +1,5 @@
 name = "ogre"
-version = "1.2.0"
-target = "javascript"
+version = "1.3.0"
 
 description = "Types for working with origins and relative paths."
 licences = ["Apache-2.0"]

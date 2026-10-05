@@ -53,6 +53,29 @@ pub fn from_uri(uri: uri.Uri) -> Result(Origin, Nil) {
   }
 }
 
+/// Convert a url representing an origin into an `Origin` type.
+/// Will fail if the url has any additional components.
+/// 
+/// use `from_url` to extract an origin from a url.
+pub fn from_uri_strict(uri: uri.Uri) -> Result(Origin, Nil) {
+  case uri {
+    uri.Uri(
+      scheme: Some(scheme),
+      host: Some(host),
+      port: port,
+      userinfo: None,
+      path: "",
+      query: None,
+      fragment: None,
+    ) ->
+      case http.scheme_from_string(scheme) {
+        Ok(scheme) -> Ok(Origin(scheme:, host:, port:))
+        Error(Nil) -> Error(Nil)
+      }
+    _ -> Error(Nil)
+  }
+}
+
 pub fn to_string(origin: Origin) -> String {
   let Origin(scheme, host, port) = origin
   let scheme = http.scheme_to_string(scheme)
@@ -66,4 +89,13 @@ pub fn to_string(origin: Origin) -> String {
 pub fn from_string(uri: String) -> Result(Origin, Nil) {
   use uri <- result.try(uri.parse(uri))
   from_uri(uri)
+}
+
+/// Parse an `Origin` from a string.
+/// Will fail if the string contains a path, query or hash component.
+/// 
+/// use `from_string` for loose requirements to extract an origin from any valid url string.
+pub fn from_string_strict(uri: String) -> Result(Origin, Nil) {
+  use uri <- result.try(uri.parse(uri))
+  from_uri_strict(uri)
 }
