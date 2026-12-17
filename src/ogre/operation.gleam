@@ -32,6 +32,41 @@ pub fn post(path: String) -> Operation(BitArray) {
   default(http.Post, path)
 }
 
+/// Construct an operation to send a Head request to the given path.
+pub fn head(path: String) -> Operation(BitArray) {
+  default(http.Head, path)
+}
+
+/// Construct an operation to send a Put request to the given path.
+pub fn put(path: String) -> Operation(BitArray) {
+  default(http.Put, path)
+}
+
+/// Construct an operation to send a Delete request to the given path.
+pub fn delete(path: String) -> Operation(BitArray) {
+  default(http.Delete, path)
+}
+
+/// Construct an operation to send a Trace request to the given path.
+pub fn trace(path: String) -> Operation(BitArray) {
+  default(http.Trace, path)
+}
+
+/// Construct an operation to send a Connect request to the given path.
+pub fn connect(path: String) -> Operation(BitArray) {
+  default(http.Connect, path)
+}
+
+/// Construct an operation to send a Options request to the given path.
+pub fn options(path: String) -> Operation(BitArray) {
+  default(http.Options, path)
+}
+
+/// Construct an operation to send a Patch request to the given path.
+pub fn patch(path: String) -> Operation(BitArray) {
+  default(http.Patch, path)
+}
+
 /// Set the query of the request.
 /// Query params will be percent encoded before being added to the Request.
 ///
